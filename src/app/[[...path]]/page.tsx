@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { siteThemeCss, siteThemeFaces, sitePageAt } from '@bitbaum/sitekit';
 import { SiteDocument, type LinkProps } from '@bitbaum/sitekit/react';
 import { fontFaceCss } from '@/lib/fonts';
+import { isProblem, problemText } from '@/lib/forms';
 import { prefixedHref } from '@/lib/host';
 import { resolveRequest } from '@/lib/resolve';
 
@@ -25,7 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function Page() {
+type Search = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function Page({ searchParams }: { searchParams: Search }) {
   const r = await resolveRequest();
   // The deploy's health probe: curl http://localhost:<port>/.
   if (r.kind === 'local') return <p>sites engine</p>;
@@ -36,6 +39,18 @@ export default async function Page() {
   if (!page) notFound();
 
   const { site, prefix } = r;
+  const q = await searchParams;
+  const one = (k: string) => (typeof q[k] === 'string' ? (q[k] as string) : undefined);
+  const problem = one('problem');
+  const forms = {
+    action: r.preview ? `/_sites/forms?site=${site.siteId}` : '/_sites/forms',
+    page: r.path,
+    sent: one('sent') ?? null,
+    error:
+      isProblem(problem) && one('form')
+        ? { anchor: one('form')!, message: problemText(site.settings.lang, problem) }
+        : null,
+  };
   const css = site.theme ? fontFaceCss(siteThemeFaces(site.theme)) + siteThemeCss(site.theme) : '';
   // On the preview host every in-site link stays under /<site id>.
   const Link = ({ href, ...rest }: LinkProps) => <a {...rest} href={prefixedHref(prefix, href)} />;
@@ -48,6 +63,7 @@ export default async function Page() {
         page={page}
         currentPath={r.path}
         Link={Link}
+        forms={forms}
         banner={
           site.settings.banner ? (
             <div

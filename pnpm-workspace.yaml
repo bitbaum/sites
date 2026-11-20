@@ -4,8 +4,7 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   # Until sitekit 0.8.0 is on npm, it installs from the kits commit and builds on install.
-  '@bitbaum/sitekit@git+https://github.com/bitbaum/kits.git#ddba54d6c6393df7d0b8fad6ca5f47a57dbf5086&path:/packages/sitekit': true
-  '@bitbaum/sitekit@git+https://github.com/bitbaum/kits.git#86ecf8621f1527040630839fc88458dc9a552fa5&path:/packages/sitekit': set this to true or false
+  '@bitbaum/sitekit@git+https://github.com/bitbaum/kits.git#5ac4d7a263b5333d4f570eef2e713f8940e8abfd&path:/packages/sitekit': true
 
 # Our own packages are published by our own tagged workflows; minimumReleaseAge
 # would refuse each fresh publish until it ages. One scope glob covers every

@@ -13,6 +13,14 @@ pnpm run build     # static files in out/ — host them anywhere
 pnpm dev           # or work on it locally
 ```
 
+## If the site has a form
+
+It is then a small server instead of static files (`next.config.mjs` says
+which): `pnpm run build && node .next/standalone/server.js`. Messages go to
+`settings.formTo` in `site/current.json`, sent with your own mail provider:
+`RESEND_API_KEY` (and `RESEND_FROM`), or `MAIL_TRANSPORT=smtp` with
+`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`.
+
 ## Change it
 
 Edit `site/current.json` (pages, sections, theme, settings) and build again.

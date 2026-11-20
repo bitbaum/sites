@@ -15,7 +15,9 @@
   },
   "dependencies": {
     "@bitbaum/design-tokens": "{{DESIGN_TOKENS}}",
+    "@bitbaum/mail-kit": "{{MAILKIT}}",
     "@bitbaum/sitekit": "{{SITEKIT}}",
+    "limitkit": "{{LIMITKIT}}",
     "next": "{{NEXT}}",
     "react": "{{REACT}}",
     "react-dom": "{{REACT}}"

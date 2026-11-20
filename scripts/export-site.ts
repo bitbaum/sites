@@ -24,6 +24,8 @@ import { siteSettingsSchema, siteSpecSchema, siteThemeSchema } from '@bitbaum/si
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TEMPLATE = join(ROOT, 'export', 'template');
+/** Laid over the template when the site has a form: a server route and config. */
+const TEMPLATE_FORMS = join(ROOT, 'export', 'template-forms');
 
 type Version = {
   n: number;
@@ -39,6 +41,7 @@ export type Bundle = { slug: string; noindex: boolean; publishedN: number; versi
 const SHARED: Array<[string, string]> = [
   ['src/app/globals.css', 'src/app/globals.css'],
   ['src/lib/fonts.ts', 'src/fonts.ts'],
+  ['src/lib/forms.ts', 'src/lib/forms.ts'],
   ['scripts/copy-fonts.mjs', 'scripts/copy-fonts.mjs'],
   ['postcss.config.mjs', 'postcss.config.mjs'],
   ['next-env.d.ts', 'next-env.d.ts'],
@@ -97,10 +100,16 @@ export function exportSite(bundle: Bundle, out: string): void {
     DESIGN_TOKENS: deps['@bitbaum/design-tokens']!,
     NEXT: deps.next!,
     REACT: deps.react!,
+    MAILKIT: deps['@bitbaum/mail-kit']!,
+    LIMITKIT: deps.limitkit!,
   };
+  const hasForms = siteSpecSchema
+    .parse(published.spec)
+    .pages.some((p) => p.sections.some((s) => s.kind === 'form'));
 
   mkdirSync(out, { recursive: true });
   cpSync(TEMPLATE, out, { recursive: true });
+  if (hasForms) cpSync(TEMPLATE_FORMS, out, { recursive: true });
   for (const f of ['README.md', 'package.json']) {
     writeFileSync(join(out, f), fill(readFileSync(join(out, f), 'utf8'), vars));
   }
@@ -110,6 +119,10 @@ export function exportSite(bundle: Bundle, out: string): void {
     mkdirSync(dirname(join(out, to)), { recursive: true });
     cpSync(join(ROOT, from), join(out, to));
   }
+  writeFileSync(
+    join(out, 'src', 'forms-enabled.ts'),
+    `/** Whether this site has a form (and so is served by a small server rather than static files). */\nexport const FORMS = ${hasForms};\n`,
+  );
   mkdirSync(join(out, 'site', 'versions'), { recursive: true });
 
   // History: one commit per version, dated when it was made, so the site's

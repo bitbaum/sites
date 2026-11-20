@@ -25,7 +25,9 @@
   },
   "dependencies": {
     "@bitbaum/design-tokens": "^1.7.1",
-    "@bitbaum/sitekit": "github:bitbaum/kits#ddba54d6c6393df7d0b8fad6ca5f47a57dbf5086&path:/packages/sitekit",
+    "@bitbaum/mail-kit": "0.4.0",
+    "@bitbaum/sitekit": "github:bitbaum/kits#5ac4d7a263b5333d4f570eef2e713f8940e8abfd&path:/packages/sitekit",
+    "limitkit": "0.2.1",
     "next": "16.4.6",
     "postgres": "^3.4.9",
     "react": "19.3.1",
