@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { siteThemeCss, siteThemeFaces, sitePageAt } from '@bitbaum/sitekit';
 import { SiteDocument, type LinkProps } from '@bitbaum/sitekit/react';
 import { fontFaceCss } from '@/lib/fonts';
@@ -29,6 +29,8 @@ export default async function Page() {
   const r = await resolveRequest();
   // The deploy's health probe: curl http://localhost:<port>/.
   if (r.kind === 'local') return <p>sites engine</p>;
+  // permanentRedirect is a 308: the method and body survive, as for apps.
+  if (r.kind === 'redirect') permanentRedirect(r.to);
   if (r.kind !== 'site') notFound();
   const page = sitePageAt(r.site.spec.pages, r.path);
   if (!page) notFound();
