@@ -22,3 +22,5 @@ yarn.lock
 
 # Machine-owned declarations must retain the Next.js generator format.
 next-env.d.ts
+public/_sites/fonts
+src/generated

@@ -7,11 +7,19 @@ import { cache } from 'react';
 import { headers } from 'next/headers';
 import { classifyHost, isSiteId } from './host';
 import { pagePath, splitPath } from './resolve-path';
-import { previewById, publishedByDomain, publishedBySlug, type ServedSite } from './site-data';
+import {
+  canonicalDomain,
+  previewById,
+  publishedByDomain,
+  publishedBySlug,
+  type ServedSite,
+} from './site-data';
 
 export type Resolved =
   | { kind: 'local' }
   | { kind: 'none' }
+  /** The free address of a site that has its own domain: 308 there, path kept. */
+  | { kind: 'redirect'; to: string }
   | {
       kind: 'site';
       site: ServedSite;
@@ -44,5 +52,10 @@ export const resolveRequest = cache(async (): Promise<Resolved> => {
   if (path === null) return { kind: 'none' };
   const site =
     host.kind === 'label' ? await publishedBySlug(host.label) : await publishedByDomain(host.host);
-  return site ? { kind: 'site', site, prefix: '', path, preview: false } : { kind: 'none' };
+  if (!site) return { kind: 'none' };
+  if (host.kind === 'label') {
+    const own = await canonicalDomain(site.siteId);
+    if (own) return { kind: 'redirect', to: `https://${own}/${path}` };
+  }
+  return { kind: 'site', site, prefix: '', path, preview: false };
 });

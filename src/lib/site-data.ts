@@ -118,3 +118,16 @@ export async function hostIsServable(kind: 'label' | 'domain', value: string): P
           where d.host = ${value} and d.verified_at is not null and s.state = 'published'`;
   return rows.length > 0;
 }
+
+/**
+ * The address a site lives at once it has its own domain: the apex before
+ * www, verified only. Null keeps the free address canonical.
+ */
+export async function canonicalDomain(siteId: string): Promise<string | null> {
+  const rows = await sql()<{ host: string }[]>`
+    select host from site_domains
+    where site_id = ${siteId} and verified_at is not null
+    order by (host like 'www.%'), host
+    limit 1`;
+  return rows[0]?.host ?? null;
+}
