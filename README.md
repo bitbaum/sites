@@ -15,7 +15,7 @@ Design: loki `docs/architecture/adr/ADR-0001-the-sites-platform.md`.
 | `sites.orangecat.ch/<site id>/…` | the working (preview) version, never indexed |
 | `localhost:<port>/` | `sites engine` — the deploy's health probe |
 | `/_sites/ask?domain=` | Caddy's on-demand TLS check: 200 only for a host this engine serves, else whatever `SITES_ASK_FALLBACK` (hirnli's tenant check) says |
-| `/_sites/fonts/…` | the webfont files a theme names, from `@bitbaum/design-tokens` |
+| `/_sites/fonts/…` | the webfont files, copied from `@bitbaum/design-tokens` into `public/` before each build |
 
 Everything else is a 404. A row that does not parse is a 404 and a log line,
 never a broken page.

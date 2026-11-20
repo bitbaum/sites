@@ -24,7 +24,7 @@ const eslintConfig = defineConfig([
     files: ['**/*.js', '**/*.mjs'],
     languageOptions: { parser: espree },
   },
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
+  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'export/template/**']),
 ]);
 
 export default eslintConfig;

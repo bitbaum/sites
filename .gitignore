@@ -6,3 +6,7 @@ out
 
 # Incremental compiler caches are generated on every typecheck/build.
 *.tsbuildinfo
+
+# Copied from @bitbaum/design-tokens on every build (scripts/copy-fonts.mjs).
+public/_sites/fonts
+src/generated
