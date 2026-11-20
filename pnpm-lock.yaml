@@ -15,8 +15,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0
       '@bitbaum/sitekit':
-        specifier: github:bitbaum/kits#5ac4d7a263b5333d4f570eef2e713f8940e8abfd&path:/packages/sitekit
-        version: git+https://github.com/bitbaum/kits.git#5ac4d7a263b5333d4f570eef2e713f8940e8abfd&path:/packages/sitekit(react@19.3.1)
+        specifier: github:bitbaum/kits#341480fdd42eceabc5d3c2ecbb62f933eb0d7937&path:/packages/sitekit
+        version: git+https://github.com/bitbaum/kits.git#341480fdd42eceabc5d3c2ecbb62f933eb0d7937&path:/packages/sitekit(react@19.3.1)
       limitkit:
         specifier: 0.2.1
         version: 0.2.1
@@ -160,8 +160,8 @@ packages:
       nodemailer:
         optional: true
 
-  '@bitbaum/sitekit@git+https://github.com/bitbaum/kits.git#5ac4d7a263b5333d4f570eef2e713f8940e8abfd&path:/packages/sitekit':
-    resolution: {commit: 5ac4d7a263b5333d4f570eef2e713f8940e8abfd, path: /packages/sitekit, repo: https://github.com/bitbaum/kits.git, type: git}
+  '@bitbaum/sitekit@git+https://github.com/bitbaum/kits.git#341480fdd42eceabc5d3c2ecbb62f933eb0d7937&path:/packages/sitekit':
+    resolution: {commit: 341480fdd42eceabc5d3c2ecbb62f933eb0d7937, path: /packages/sitekit, repo: https://github.com/bitbaum/kits.git, type: git}
     version: 0.7.0
     engines: {node: '>=20'}
     peerDependencies:
@@ -2303,7 +2303,7 @@ snapshots:
 
   '@bitbaum/mail-kit@0.4.0': {}
 
-  '@bitbaum/sitekit@git+https://github.com/bitbaum/kits.git#5ac4d7a263b5333d4f570eef2e713f8940e8abfd&path:/packages/sitekit(react@19.3.1)':
+  '@bitbaum/sitekit@git+https://github.com/bitbaum/kits.git#341480fdd42eceabc5d3c2ecbb62f933eb0d7937&path:/packages/sitekit(react@19.3.1)':
     dependencies:
       react: 19.3.1
       zod: 4.6.7

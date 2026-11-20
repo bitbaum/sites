@@ -91,3 +91,54 @@ test('the form route answers with a relative Location (never the loopback origin
   );
   assert.match(route, /status: 303/);
 });
+
+test('a booking request: date, time and people are checked and reach the mail', () => {
+  const booking = {
+    ...SPEC,
+    pages: [
+      {
+        path: 'reservieren',
+        title: 'Reservieren',
+        sections: [
+          {
+            kind: 'form' as const,
+            anchor: 'tisch',
+            fields: [
+              { name: 'phone' as const, label: 'Telefon', required: true },
+              { name: 'date' as const, label: 'Datum', required: true },
+              { name: 'time' as const, label: 'Zeit', required: true },
+              { name: 'people' as const, label: 'Personen', required: true },
+            ],
+            submitLabel: 'Anfragen',
+            sentText: 'Danke.',
+            privacyNote: 'Nur für die Reservation.',
+          },
+        ],
+      },
+    ],
+  };
+  const ok = {
+    _page: 'reservieren',
+    _form: 'tisch',
+    phone: '+41 44 000 12 34',
+    date: '2026-12-24',
+    time: '19:30',
+    people: '4',
+  };
+  const r = parseSubmission(booking, fd(ok));
+  assert.ok(r.ok);
+  const mail = composeMail('Muster', 'muster.orangecat.ch', 'reservieren', r);
+  assert.match(mail.text, /Date: 2026-12-24\nTime: 19:30\nPeople: 4/);
+  for (const [k, v, problem] of [
+    ['date', '24.12.2026', 'date'],
+    ['date', '2026-13-01', 'date'],
+    ['time', '25:00', 'time'],
+    ['people', '0', 'people'],
+    ['people', '51', 'people'],
+    ['people', 'vier', 'people'],
+  ] as const) {
+    const bad = parseSubmission(booking, fd({ ...ok, [k]: v }));
+    assert.ok(!bad.ok && bad.problem === problem, `${k}=${v}`);
+  }
+  assert.match(problemText('de', 'people'), /zwischen 1 und 50/);
+});
