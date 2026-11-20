@@ -1,0 +1,17 @@
+name: Deploy
+
+# Push to main → deploy to bitbaum. All logic lives in one place:
+# bitbaum/loki/.github/workflows/selfhost-deploy.yml (and, while GitHub
+# Actions is off for the org, forge-ops' reconciler, which reads this file to
+# know which app this repository deploys).
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    uses: bitbaum/loki/.github/workflows/selfhost-deploy.yml@main
+    with:
+      app: sites
+    secrets: inherit

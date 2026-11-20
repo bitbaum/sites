@@ -1,0 +1,62 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { siteThemeCss, siteThemeFaces, sitePageAt } from '@bitbaum/sitekit';
+import { SiteDocument, type LinkProps } from '@bitbaum/sitekit/react';
+import { fontFaceCss } from '@/lib/fonts';
+import { prefixedHref } from '@/lib/host';
+import { resolveRequest } from '@/lib/resolve';
+
+export const dynamic = 'force-dynamic';
+
+const NOINDEX = { index: false, follow: false } as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const r = await resolveRequest();
+  if (r.kind !== 'site') return { robots: NOINDEX };
+  const page = sitePageAt(r.site.spec.pages, r.path);
+  if (!page) return { robots: NOINDEX };
+  const { name, tagline } = r.site.spec.chrome;
+  return {
+    title: page.path ? `${page.title} · ${name}` : `${name} — ${tagline}`,
+    description: page.intro ?? tagline,
+    // A preview is never indexed; a published site only when its owner says so.
+    robots: r.preview || r.site.noindex ? NOINDEX : undefined,
+    openGraph: { title: page.title, siteName: name, type: 'website' },
+  };
+}
+
+export default async function Page() {
+  const r = await resolveRequest();
+  // The deploy's health probe: curl http://localhost:<port>/.
+  if (r.kind === 'local') return <p>sites engine</p>;
+  if (r.kind !== 'site') notFound();
+  const page = sitePageAt(r.site.spec.pages, r.path);
+  if (!page) notFound();
+
+  const { site, prefix } = r;
+  const css = site.theme ? fontFaceCss(siteThemeFaces(site.theme)) + siteThemeCss(site.theme) : '';
+  // On the preview host every in-site link stays under /<site id>.
+  const Link = ({ href, ...rest }: LinkProps) => <a {...rest} href={prefixedHref(prefix, href)} />;
+
+  return (
+    <>
+      {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
+      <SiteDocument
+        spec={site.spec}
+        page={page}
+        currentPath={r.path}
+        Link={Link}
+        banner={
+          site.settings.banner ? (
+            <div
+              role="status"
+              className="bg-fg-primary px-4 py-2 text-center text-xs leading-snug text-surface-page sm:text-sm"
+            >
+              {site.settings.banner}
+            </div>
+          ) : undefined
+        }
+      />
+    </>
+  );
+}
