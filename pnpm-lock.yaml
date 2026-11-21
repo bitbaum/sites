@@ -15,8 +15,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0
       '@bitbaum/sitekit':
-        specifier: github:bitbaum/kits#fdc1ed33a029e099c3778ce933dddf0b177d22da&path:/packages/sitekit
-        version: git+https://github.com/bitbaum/kits.git#fdc1ed33a029e099c3778ce933dddf0b177d22da&path:/packages/sitekit(react@19.3.1)
+        specifier: ^0.8.0
+        version: 0.8.0(react@19.3.1)
       limitkit:
         specifier: 0.2.1
         version: 0.2.1
@@ -160,9 +160,8 @@ packages:
       nodemailer:
         optional: true
 
-  '@bitbaum/sitekit@git+https://github.com/bitbaum/kits.git#fdc1ed33a029e099c3778ce933dddf0b177d22da&path:/packages/sitekit':
-    resolution: {commit: fdc1ed33a029e099c3778ce933dddf0b177d22da, path: /packages/sitekit, repo: https://github.com/bitbaum/kits.git, type: git}
-    version: 0.7.0
+  '@bitbaum/sitekit@0.8.0':
+    resolution: {integrity: sha512-P+8pTlcuMORcFwIKQZPJb+bMZckFYFkundM9VOauhgU4OF+A33Pciwu2bMMMx3ieoOTtxVdwjKi1tFsT519xhA==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
@@ -2303,7 +2302,7 @@ snapshots:
 
   '@bitbaum/mail-kit@0.4.0': {}
 
-  '@bitbaum/sitekit@git+https://github.com/bitbaum/kits.git#fdc1ed33a029e099c3778ce933dddf0b177d22da&path:/packages/sitekit(react@19.3.1)':
+  '@bitbaum/sitekit@0.8.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
       zod: 4.6.7
