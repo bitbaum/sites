@@ -52,6 +52,11 @@ export function classifyHost(raw: string | null | undefined): HostKind {
   return DOMAIN.test(host) ? { kind: 'domain', host } : { kind: 'invalid' };
 }
 
+/** A well-formed DNS name (any number of labels), after normalising. */
+export function isDomainName(raw: string | null | undefined): boolean {
+  return DOMAIN.test(normaliseHost(raw));
+}
+
 export function isSiteId(value: string | undefined): value is string {
   return Boolean(value && UUID.test(value));
 }

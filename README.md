@@ -14,7 +14,7 @@ Design: loki `docs/architecture/adr/ADR-0001-the-sites-platform.md`.
 | a customer's own domain | the published version of the site it is verified for (`site_domains`) |
 | `sites.orangecat.ch/<site id>/…` | the working (preview) version, never indexed |
 | `localhost:<port>/` | `sites engine` — the deploy's health probe |
-| `/_sites/ask?domain=` | Caddy's on-demand TLS check: 200 only for a host this engine serves, else whatever `SITES_ASK_FALLBACK` (hirnli's tenant check) says |
+| `/_sites/ask?domain=` | Caddy's on-demand TLS check: 200 for a host this engine serves; any other well-formed name (hirnli's `<tenant>.hirnli.orangecat.ch` included) gets whatever `SITES_ASK_FALLBACK` (hirnli's tenant check) says, also when this engine cannot read its tables |
 | `/_sites/fonts/…` | the webfont files, copied from `@bitbaum/design-tokens` into `public/` before each build |
 
 Everything else is a 404. A row that does not parse is a 404 and a log line,
@@ -42,3 +42,15 @@ never a broken page.
 ```bash
 pnpm run verify   # format, typecheck, lint, tests — what the merge check runs
 ```
+
+Against a running engine (after a deploy, or a local copy with Loki's
+tables): health, the published site by its free address and own domain, the
+preview (noindex), names nobody holds (404), Caddy's ask, and a form refused
+for a missing field (nothing is sent):
+
+```bash
+node scripts/smoke.mjs --site <slug> [--domain d] [--preview <site id>] \
+  [--absent <slug>] [--form <slug>:<page>] [--engine http://127.0.0.1:4042]
+```
+
+Without `--engine` it asks `https://<host>` like a visitor.
