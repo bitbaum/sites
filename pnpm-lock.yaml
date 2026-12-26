@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@bitbaum/design-tokens':
-        specifier: ^1.9.1
-        version: 1.9.1
+        specifier: ^1.9.2
+        version: 1.9.2
       '@bitbaum/mail-kit':
         specifier: 0.4.1
         version: 0.4.1
@@ -146,8 +146,8 @@ packages:
     resolution: {integrity: sha512-UjI/dKmwJwT9pOszJitq2G6EObZPnsZUfdCr92z2TlF3EZK9J3EdfOKUrCzHl6wFthbzwhzl1Soc/UIwxRiq6w==}
     engines: {node: '>=6.9.0'}
 
-  '@bitbaum/design-tokens@1.9.1':
-    resolution: {integrity: sha512-A+75hdBQG2os6uo9WQBJ6pY2PhBQNQIH2VvJZe3Gbj/R6/Lb1JXDoFyJwMrsmDlzaoZGC5orzx5s63UYrj6vFQ==}
+  '@bitbaum/design-tokens@1.9.2':
+    resolution: {integrity: sha512-RXyHz/WYGj5oyFwHfyFEAvrFir/0MX1UL1ADDEQpDNxzORoM/V6i6pRJFklGMfHYmBfLWMU2goXayapo/0m76A==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2298,7 +2298,7 @@ snapshots:
       '@babel/helper-string-parser': 7.29.14
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@bitbaum/design-tokens@1.9.1': {}
+  '@bitbaum/design-tokens@1.9.2': {}
 
   '@bitbaum/mail-kit@0.4.1': {}
 
