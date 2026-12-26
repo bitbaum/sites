@@ -24,7 +24,7 @@
     "import": "tsx scripts/import-repo.ts"
   },
   "dependencies": {
-    "@bitbaum/design-tokens": "^1.9.1",
+    "@bitbaum/design-tokens": "^1.9.2",
     "@bitbaum/mail-kit": "0.4.1",
     "@bitbaum/sitekit": "^0.13.6",
     "limitkit": "0.2.1",
