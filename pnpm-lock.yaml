@@ -15,7 +15,7 @@ importers:
         specifier: 0.4.1
         version: 0.4.1
       '@bitbaum/sitekit':
-        specifier: ^0.16.0
+        specifier: ^0.16.1
         version: 0.16.1(react@19.3.1)
       limitkit:
         specifier: 0.2.1
