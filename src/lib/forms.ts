@@ -123,7 +123,9 @@ export async function deliver(
 }
 
 /** What the visitor reads when a form could not be sent, in the site's language. */
-const MESSAGES: Record<string, Record<FormProblem, string>> = {
+type FormLocale = 'de' | 'en' | 'fr' | 'gsw' | 'it' | 'rm' | 'ru';
+
+const MESSAGES: Record<FormLocale, Record<FormProblem, string>> = {
   de: {
     'unknown-form': 'Dieses Formular gibt es nicht mehr. Bitte laden Sie die Seite neu.',
     missing: 'Bitte füllen Sie die markierten Felder aus.',
@@ -149,6 +151,54 @@ const MESSAGES: Record<string, Record<FormProblem, string>> = {
     failed: 'Le message n’a pas pu être envoyé. Veuillez réessayer plus tard.',
     busy: 'Trop de messages en peu de temps. Veuillez réessayer dans quelques minutes.',
   },
+  gsw: {
+    'unknown-form': 'Das Formular git’s nüm. Lad d Siite neu.',
+    missing: 'Füll bitte di markierte Fälder uus.',
+    email: 'Prüef bitte d E-Mail-Adräss.',
+    phone: 'Prüef bitte d Telefonnummere.',
+    date: 'Prüef bitte s Datum.',
+    time: 'Prüef bitte d Ziit.',
+    people: 'Gib bitte aa, wie vill Lüt chömed (zwüsche 1 und 50).',
+    'not-configured': 'Die Siite cha no kei Nachrichte empfange.',
+    failed: 'D Nachricht hät nöd chönne gschickt werde. Probier’s spöter nomal.',
+    busy: 'Z vill Nachrichte in churzer Ziit. Probier’s in es paar Minute nomal.',
+  },
+  it: {
+    'unknown-form': 'Questo modulo non è più disponibile. Ricarica la pagina.',
+    missing: 'Compila i campi obbligatori.',
+    email: 'Controlla l’indirizzo e-mail.',
+    phone: 'Controlla il numero di telefono.',
+    date: 'Controlla la data.',
+    time: 'Controlla l’ora.',
+    people: 'Indica un numero di persone compreso tra 1 e 50.',
+    'not-configured': 'Questo sito non può ancora ricevere messaggi.',
+    failed: 'Non è stato possibile inviare il messaggio. Riprova più tardi.',
+    busy: 'Troppi messaggi in poco tempo. Riprova fra qualche minuto.',
+  },
+  rm: {
+    'unknown-form': 'Quest formular n’è betg pli disponibel. Chargiai danovamain la pagina.',
+    missing: 'Empleni ils champs obligatorics.',
+    email: 'Controllai l’adressa dad e-mail.',
+    phone: 'Controllai il numer da telefon.',
+    date: 'Controllai la data.',
+    time: 'Controllai l’ura.',
+    people: 'Inditgai in dumber da persunas tranter 1 e 50.',
+    'not-configured': 'Questa pagina na po anc betg retschaiver messadis.',
+    failed: 'Il messadi n’ha betg pudì vegnir tramess. Empruvai pli tard anc ina giada.',
+    busy: 'Memia blers messadis en curt temp. Empruvai en intginas minutas anc ina giada.',
+  },
+  ru: {
+    'unknown-form': 'Эта форма больше недоступна. Обновите страницу.',
+    missing: 'Заполните обязательные поля.',
+    email: 'Проверьте адрес электронной почты.',
+    phone: 'Проверьте номер телефона.',
+    date: 'Проверьте дату.',
+    time: 'Проверьте время.',
+    people: 'Укажите количество человек от 1 до 50.',
+    'not-configured': 'Этот сайт пока не может принимать сообщения.',
+    failed: 'Не удалось отправить сообщение. Попробуйте позже.',
+    busy: 'Слишком много сообщений за короткое время. Попробуйте через несколько минут.',
+  },
   en: {
     'unknown-form': 'This form no longer exists. Please reload the page.',
     missing: 'Please fill in the required fields.',
@@ -164,9 +214,10 @@ const MESSAGES: Record<string, Record<FormProblem, string>> = {
 };
 
 export function problemText(lang: string, problem: FormProblem): string {
-  return (MESSAGES[lang.slice(0, 2)] ?? MESSAGES.en!)[problem];
+  const language = lang.toLowerCase().split('-')[0] as FormLocale;
+  return (Object.hasOwn(MESSAGES, language) ? MESSAGES[language] : MESSAGES.en)[problem];
 }
 
 export function isProblem(value: string | undefined): value is FormProblem {
-  return Boolean(value && value in MESSAGES.en!);
+  return Boolean(value && Object.hasOwn(MESSAGES.en, value));
 }
