@@ -78,6 +78,10 @@ test('the owner mail is plain text, replies go to the visitor', () => {
 test('problems read in the site language, English otherwise', () => {
   assert.match(problemText('de-CH', 'missing'), /Bitte/);
   assert.match(problemText('fr', 'email'), /e-mail/);
+  assert.equal(problemText('it-CH', 'missing'), 'Compila i campi obbligatori.');
+  assert.equal(problemText('ru', 'phone'), 'Проверьте номер телефона.');
+  assert.equal(problemText('rm-CH', 'date'), 'Controllai la data.');
+  assert.match(problemText('gsw-CH', 'missing'), /Fälder/);
   assert.match(problemText('ja', 'busy'), /Too many/);
   assert.ok(isProblem('busy') && !isProblem('drop table'));
 });
