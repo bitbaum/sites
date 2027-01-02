@@ -15,8 +15,8 @@ importers:
         specifier: 0.4.1
         version: 0.4.1
       '@bitbaum/sitekit':
-        specifier: ^0.20.4
-        version: 0.20.5(react@19.3.1)
+        specifier: ^0.21.0
+        version: 0.21.0(react@19.3.1)
       limitkit:
         specifier: 0.2.1
         version: 0.2.1
@@ -160,8 +160,8 @@ packages:
       nodemailer:
         optional: true
 
-  '@bitbaum/sitekit@0.20.5':
-    resolution: {integrity: sha512-KMvZoNTcQUgUfv9DZXt1eM5dOuB1WPS/lAsl+7hAHCUE7ZOuHp+bvZ5DTtvx5kUvGRnV9OxES1D0RZJPBkvZzg==}
+  '@bitbaum/sitekit@0.21.0':
+    resolution: {integrity: sha512-gPVzw9Aurhpgw36SnIiPsTs5eOPpyFUJ4bcLuKuA+9EXXbuEvKm6xtKzFMPR+sMy/2BLIIRuqNYyKoC9U2FhQA==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -2303,7 +2303,7 @@ snapshots:
 
   '@bitbaum/mail-kit@0.4.1': {}
 
-  '@bitbaum/sitekit@0.20.5(react@19.3.1)':
+  '@bitbaum/sitekit@0.21.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
       zod: 4.6.7
